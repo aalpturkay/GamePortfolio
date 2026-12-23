@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aykut Alp Türkay: mobile games</title>
+<meta name="description" content="Three mobile puzzle games: Match Out, Color Smash and One Coat.">
+<meta property="og:title" content="Aykut Alp Türkay: mobile games">
+<meta property="og:description" content="Three mobile puzzle games: Match Out, Color Smash and One Coat.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/mo-icon.webp">
+<style>
+@font-face { font-family: Titan; src: url(fonts/TitanOne-Regular.ttf); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 500 1.125rem/1.6 "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; color: #2a1a3a; background: #fff8ea; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, .btn, dd { font-family: Titan, "Arial Rounded MT Bold", sans-serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+:focus-visible { outline: 4px solid #ffc933; outline-offset: 4px; border-radius: 12px; }
+.wrap { width: min(1200px, 100% - 3rem); margin-inline: auto; }
+
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; padding-block: 2.5rem 2rem; }
+.top h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+.top p { font-size: 1.25rem; max-width: 32rem; }
+.worlds { display: grid; grid-template-columns: repeat(3, 1fr); }
+.world { position: relative; height: min(68vh, 640px); min-height: 480px; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 1.75rem; padding: 2.25rem 1.5rem 0; text-decoration: none; }
+.world .mark { flex-shrink: 0; height: 130px; display: flex; align-items: center; justify-content: center; }
+.world .mark img { max-height: 100%; width: auto; }
+.world .device { width: min(300px, 74%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.world:hover .device { transform: translateY(-18px); }
+.w1 { background: #7a2fb5; } .w2 { background: #41b3f5; } .w3 { background: #ffb84d; }
+.ocname { display: flex; align-items: center; gap: 1rem; font: 400 2.6rem/1 Titan, sans-serif; color: #4a2110; }
+.ocname img, .world .mark .ocname img { width: 92px; height: 92px; max-height: none; border-radius: 22px; }
+
+.device, figure img, .play { border: 7px solid #17131f; border-radius: 30px; background: #17131f; }
+.game { padding-block: clamp(4rem, 9vw, 7rem); }
+.intro { display: grid; grid-template-columns: 1fr 300px; gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+.intro h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); margin: 1.75rem 0 1rem; }
+.intro p { max-width: 36rem; font-size: 1.2rem; }
+.intro p + p { margin-top: .9rem; }
+.logo { width: min(340px, 80%); }
+.status { font-size: 1rem !important; font-weight: 700; margin-top: 1.2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+.btn { display: inline-block; padding: .95rem 1.5rem 1.05rem; border-radius: 18px; text-decoration: none; font-size: 1.1rem; background: var(--btn); color: var(--on); transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); } .btn:active { transform: scale(.97); }
+.facts { display: flex; flex-wrap: wrap; gap: 1.2rem 2.6rem; margin-top: 2rem; }
+.facts div { display: flex; flex-direction: column-reverse; }
+.facts dd { font-size: 2.6rem; color: var(--accent); } .facts dt { font-weight: 600; font-size: 1rem; }
+.video { width: 100%; }
+.play { display: block; position: relative; overflow: hidden; aspect-ratio: 9/16; }
+.play img, .play iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+.play span { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.play span::after { content: ""; position: absolute; left: 33px; top: 25px; border: 17px solid transparent; border-left: 27px solid #17131f; border-right: 0; }
+.play:hover span { transform: scale(1.08); }
+.wide .play { aspect-ratio: 16/9; }
+h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.sub { margin: clamp(3.5rem, 7vw, 5.5rem) auto 1.5rem; } .sub p { margin-top: .5rem; max-width: 40rem; }
+.gallery { display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px max(1.5rem, (100vw - 1200px) / 2) 1.25rem; scroll-padding-inline: max(1.5rem, (100vw - 1200px) / 2); scrollbar-color: var(--accent) transparent; }
+figure { flex: 0 0 clamp(200px, 21vw, 256px); scroll-snap-align: start; }
+figure img { width: 100%; }
+figcaption { margin-top: .8rem; line-height: 1.4; } figcaption b { display: block; } figcaption span { font-size: 1rem; }
+.strips { display: grid; grid-template-columns: repeat(4, 1fr); }
+.strips div { position: relative; } .strips img { width: 100%; aspect-ratio: 8/13; object-fit: cover; }
+.strips span { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); white-space: nowrap; padding: .45rem 1rem .55rem; border-radius: 14px; background: #3b2026; color: #fff; font: 400 clamp(.85rem, 1.6vw, 1.25rem)/1.1 Titan, sans-serif; }
+.tech { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; margin-top: 1.5rem; } .tech b { display: block; color: var(--accent); font-size: 1.2rem; }
+.credits { margin-top: 2.5rem; font-size: 1rem; }
+
+#match-out { background: #3d1c73; color: #fff; --accent: #ffd75a; --btn: #ffc933; --on: #3a2100; }
+#color-smash { background: #bfe6ff; color: #14204d; --accent: #c22a2e; --btn: #14204d; --on: #fff; }
+#one-coat { background: #fff1d6; color: #44220f; --accent: #b4356a; --btn: #b4356a; --on: #fff; }
+.bosses { border-radius: 32px; }
+#one-coat .intro { grid-template-columns: 1fr minmax(0, 520px); }
+#one-coat figure img { border: 0; border-radius: 26px; background: none; }
+footer { background: #17131f; color: #fff; padding-block: 3.5rem; --btn: #ffc933; --on: #3a2100; }
+footer h2 { font-size: 2.2rem; }
+
+@media (max-width: 820px) {
+  .worlds { grid-template-columns: 1fr; }
+  .world { height: 230px; min-height: 0; flex-direction: row; justify-content: space-between; padding: 0 1.5rem; }
+  .world .mark { width: 52%; height: auto; } .world .mark img { max-height: 130px; }
+  .world .device { width: 38%; max-width: 170px; align-self: flex-start; margin-top: 1.5rem; }
+  .ocname { flex-direction: column; gap: .7rem; font-size: 1.7rem; }
+  .intro, #one-coat .intro { grid-template-columns: 1fr; }
+  .intro .video:not(.wide) { max-width: 280px; margin-inline: auto; }
+  .strips { grid-template-columns: 1fr 1fr; } .tech { grid-template-columns: 1fr; gap: 1.3rem; }
+  .bosses { width: 100%; height: 220px; object-fit: cover; border-radius: 22px; }
+  .bossScroll { overflow-x: auto; } .bossScroll img { width: 720px; max-width: none; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap top"><h1>Aykut Alp Türkay</h1><p>Three mobile puzzle games. Pick one to look inside.</p></header>
+<nav class="worlds" aria-label="Games">
+  <a class="world w1" href="#match-out"><div class="mark"><img src="img/mo-logo.webp" alt="Match Out"></div><img class="device" src="img/mo-mapfull.webp" alt=""></a>
+  <a class="world w2" href="#color-smash"><div class="mark"><img src="img/cs-logo.webp" alt="Color Smash"></div><img class="device" src="img/cs-blast.webp" alt=""></a>
+  <a class="world w3" href="#one-coat"><div class="mark"><div class="ocname"><img src="img/oc-icon.webp" alt="">One Coat</div></div><img class="device" src="img/oc-slide.webp" alt=""></a>
+</nav>
+<main>
+
+<section class="game" id="match-out">
+  <div class="wrap intro">
+    <div>
+      <img class="logo" src="img/mo-logo.webp" alt="Match Out">
+      <h2>Every level is a customer's order</h2>
+      <p>Items rain into a glass tank and pile up with real physics. Tap them into a six-slot tray, match three of a kind and fill the order before the tray jams or the clock runs out.</p>
+      <p>Everything you match also stocks the shelves of your own café.</p>
+      <dl class="facts"><div><dt>themed levels, then endless</dt><dd>15</dd></div><div><dt>themes</dt><dd>6</dd></div><div><dt>boosters</dt><dd>4</dd></div><div><dt>3D cafés</dt><dd>4</dd></div></dl>
+      <p class="status">iPhone. Live on the App Store.</p>
+      <div class="btns"><a class="btn" href="https://apps.apple.com/us/app/id6823989962">View on the App Store</a></div>
+    </div>
+    <div class="video"><a class="play" href="https://drive.google.com/file/d/18udTf4MQfEJkQb_QyK9CEtyPAHoI1_w6/view?usp=sharing" data-embed="https://drive.google.com/file/d/18udTf4MQfEJkQb_QyK9CEtyPAHoI1_w6/preview" aria-label="Play the Match Out video"><img src="img/mo-video.webp" alt="" loading="lazy"><span aria-hidden="true"></span></a></div>
+  </div>
+  <div class="wrap sub"><h3>Tap, match, serve</h3></div>
+  <div class="gallery" tabindex="0" role="region" aria-label="Match Out gameplay"><figure><img src="img/mo-order.webp" alt="Take the order" loading="lazy"><figcaption><b>Take the order</b><span>Each customer asks for their own mix.</span></figcaption></figure><figure><img src="img/mo-combo.webp" alt="Chain combos" loading="lazy"><figcaption><b>Chain combos</b><span>Quick matches earn bonus coins.</span></figcaption></figure><figure><img src="img/mo-ice.webp" alt="Crack the ice" loading="lazy"><figcaption><b>Crack the ice</b><span>Every match peels a frozen layer.</span></figcaption></figure><figure><img src="img/mo-fan.webp" alt="Call in a booster" loading="lazy"><figcaption><b>Call in a booster</b><span>Vacuum, Spring, Fan and Ice Gun.</span></figcaption></figure><figure><img src="img/mo-served.webp" alt="Order served!" loading="lazy"><figcaption><b>Order served!</b><span>The customer celebrates the win.</span></figcaption></figure><figure><img src="img/mo-toybox.webp" alt="Toy Box" loading="lazy"><figcaption><b>Toy Box</b></figcaption></figure><figure><img src="img/mo-sports.webp" alt="Sports" loading="lazy"><figcaption><b>Sports</b></figcaption></figure><figure><img src="img/mo-xmas.webp" alt="Christmas" loading="lazy"><figcaption><b>Christmas</b></figcaption></figure><figure><img src="img/mo-halloween.webp" alt="Halloween" loading="lazy"><figcaption><b>Halloween</b></figcaption></figure><figure><img src="img/mo-lunch.webp" alt="Lunch Time" loading="lazy"><figcaption><b>Lunch Time</b></figcaption></figure></div>
+  <div class="wrap sub"><h3>A 3D road past four cafés</h3><p>The level map is a journey. Every five levels a new café opens, and you can walk right in.</p></div>
+  <div class="strips"><div><img src="img/mo-map0.webp" alt="Blossom Brook café exterior" loading="lazy"><span>Blossom Brook</span></div><div><img src="img/mo-map1.webp" alt="Maple Mill café exterior" loading="lazy"><span>Maple Mill</span></div><div><img src="img/mo-map2.webp" alt="Snowcap Lodge café exterior" loading="lazy"><span>Snowcap Lodge</span></div><div><img src="img/mo-map3.webp" alt="Ember Peak café exterior" loading="lazy"><span>Ember Peak</span></div></div>
+  <div class="wrap sub"><h3>Step inside and serve the queue</h3></div>
+  <div class="gallery" tabindex="0" role="region" aria-label="Match Out cafés"><figure><img src="img/mo-room0.webp" alt="Blossom Brook" loading="lazy"><figcaption><b>Blossom Brook</b></figcaption></figure><figure><img src="img/mo-room1.webp" alt="Maple Mill" loading="lazy"><figcaption><b>Maple Mill</b></figcaption></figure><figure><img src="img/mo-room2.webp" alt="Snowcap Lodge" loading="lazy"><figcaption><b>Snowcap Lodge</b></figcaption></figure><figure><img src="img/mo-room3.webp" alt="Ember Peak" loading="lazy"><figcaption><b>Ember Peak</b></figcaption></figure><figure><img src="img/mo-thief.webp" alt="Catch the thief" loading="lazy"><figcaption><b>Catch the thief</b><span>He is after your tips. Tap him away.</span></figcaption></figure><figure><img src="img/mo-daily.webp" alt="Daily Gift" loading="lazy"><figcaption><b>Daily Gift</b><span>Nine cards, one free flip a day.</span></figcaption></figure><figure><img src="img/mo-unlock.webp" alt="New boosters" loading="lazy"><figcaption><b>New boosters</b><span>Each arrives with a live preview.</span></figcaption></figure></div>
+  <div class="wrap sub"><h3>Under the hood</h3>
+    <div class="tech">
+      <p><b>Engine</b>Unity 6, URP and C#, targeting 60 FPS. Custom shaders for ice, outlines and tutorial spotlights.</p>
+      <p><b>Live game</b>Remote config, analytics, crash reporting, cloud save and levels delivered over the air.</p>
+      <p><b>Art and marketing</b>Cafés built in Blender. A capture bot plays the game and a Python editor cuts the videos.</p>
+    </div>
+    <p class="credits">Third-party assets: Layer Lab GUI Pro, Cartoon FX, Epic Toon FX, Kenney sounds, Titan One.</p>
+  </div>
+</section>
+
+<section class="game" id="color-smash">
+  <div class="wrap intro">
+    <div>
+      <img class="logo" src="img/cs-logo.webp" alt="Color Smash">
+      <h2>One cannon, one more shot</h2>
+      <p>Aim a ship's cannon at towers of colored blocks, set off matches of three or more, and let physics do the rest.</p>
+      <p>Shots are limited, so every level is a small question: which block brings the most down?</p>
+      <dl class="facts"><div><dt>levels</dt><dd>20</dd></div><div><dt>themed islands</dt><dd>4</dd></div><div><dt>3D bosses</dt><dd>4</dd></div><div><dt>modes: grid, physics</dt><dd>2</dd></div></dl>
+      <p class="status">Unity 6 (URP), C#, Blender. iOS build.</p>
+    </div>
+    <div class="video"><a class="play" href="https://drive.google.com/file/d/1AGbrj-yc6BUFrTCaW_PSpdVnFsGnpXdM/view?usp=sharing" data-embed="https://drive.google.com/file/d/1AGbrj-yc6BUFrTCaW_PSpdVnFsGnpXdM/preview" aria-label="Play the Color Smash ad"><img src="img/cs-video.webp" alt="" loading="lazy"><span aria-hidden="true"></span></a></div>
+  </div>
+  <div class="wrap sub"><h3>Four islands, four rule changes</h3></div>
+  <div class="gallery" tabindex="0" role="region" aria-label="Color Smash gameplay"><figure><img src="img/cs-blast.webp" alt="Super Blast" loading="lazy"><figcaption><b>Super Blast</b><span>Two power-ups set each other off.</span></figcaption></figure><figure><img src="img/cs-sunny.webp" alt="Sunny Island" loading="lazy"><figcaption><b>Sunny Island</b><span>Learn to match, topple and use bombs.</span></figcaption></figure><figure><img src="img/cs-pirate.webp" alt="Pirate Harbor" loading="lazy"><figcaption><b>Pirate Harbor</b><span>Powder kegs and steel-strapped crates.</span></figcaption></figure><figure><img src="img/cs-volcano.webp" alt="Volcano Island" loading="lazy"><figcaption><b>Volcano Island</b><span>Erupts every three shots.</span></figcaption></figure><figure><img src="img/cs-frozen.webp" alt="Frozen Island" loading="lazy"><figcaption><b>Frozen Island</b><span>Frozen cubes and slippery ground.</span></figcaption></figure><figure><img src="img/cs-map.webp" alt="The voyage" loading="lazy"><figcaption><b>The voyage</b><span>One path, twenty stops.</span></figcaption></figure><figure><img src="img/cs-chest.webp" alt="Collect" loading="lazy"><figcaption><b>Collect</b><span>Leftover blocks turn into gold.</span></figcaption></figure><figure><img src="img/cs-win.webp" alt="Win" loading="lazy"><figcaption><b>Win</b><span>Stars and coins for spare shots.</span></figcaption></figure></div>
+  <div class="wrap sub"><h3>Bosses with bad tempers</h3><p>Each fights in three phases: proud, angry, then scared. Fifteen facial expressions per monster react to what you do.</p></div>
+  <div class="wrap bossScroll"><img class="bosses" src="img/cs-bosses.webp" alt="Yeti Frost, King Pincher, Captain Inky and Magmo" loading="lazy"></div>
+  <div class="sub"></div>
+  <div class="gallery" tabindex="0" role="region" aria-label="Color Smash bosses"><figure><img src="img/cs-crab.webp" alt="King Pincher" loading="lazy"><figcaption><b>King Pincher</b><span>Hides behind his claws. Smash them to break the guard.</span></figcaption></figure><figure><img src="img/cs-inky.webp" alt="Captain Inky" loading="lazy"><figcaption><b>Captain Inky</b><span>Throws three ink balls at once.</span></figcaption></figure><figure><img src="img/cs-magmo.webp" alt="Magmo" loading="lazy"><figcaption><b>Magmo</b><span>Heats up to erupt. Hit the gem first.</span></figcaption></figure><figure><img src="img/cs-yeti.webp" alt="Yeti Frost" loading="lazy"><figcaption><b>Yeti Frost</b><span>Lifts a giant snowball. Keep firing until it breaks.</span></figcaption></figure></div>
+</section>
+
+<section class="game" id="one-coat">
+  <div class="wrap intro">
+    <div>
+      <div class="ocname"><img src="img/oc-icon.webp" alt="">One Coat</div>
+      <h2>Cover the whole board in a single coat</h2>
+      <p>Slide a block and it paints every square it crosses, stopping at the edge or at anything in its way, fresh paint included. Find the order that lets every path fit.</p>
+      <p>Every level has exactly one solution, and pure logic gets you there. No timers, no guessing.</p>
+      <dl class="facts"><div><dt>levels</dt><dd>500+</dd></div><div><dt>downloads</dt><dd>1K+</dd></div><div><dt>languages</dt><dd>10</dd></div></dl>
+      <p class="status">Android. Live on Google Play, published as Taptic.</p>
+      <div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=com.taptic.onecoat">Get it on Google Play</a></div>
+    </div>
+    <div class="video wide"><a class="play" href="https://www.youtube.com/watch?v=vo_lmKZjaLM" data-embed="https://www.youtube-nocookie.com/embed/vo_lmKZjaLM?autoplay=1" aria-label="Play the One Coat trailer"><img src="img/oc-video.webp" alt="" loading="lazy"><span aria-hidden="true"></span></a></div>
+  </div>
+  <div class="wrap sub"><h3>A few quiet minutes a day</h3></div>
+  <div class="gallery" tabindex="0" role="region" aria-label="One Coat features"><figure><img src="img/oc-slide.webp" alt="Slide to paint" loading="lazy"><figcaption><b>Slide to paint</b><span>Drag a block along its arrow.</span></figcaption></figure><figure><img src="img/oc-fill.webp" alt="Fill every square" loading="lazy"><figcaption><b>Fill every square</b><span>Paths never overlap.</span></figcaption></figure><figure><img src="img/oc-twist.webp" alt="Blocks with a twist" loading="lazy"><figcaption><b>Blocks with a twist</b><span>One-way, two-way and four-way.</span></figcaption></figure><figure><img src="img/oc-levels.webp" alt="Hundreds of levels" loading="lazy"><figcaption><b>Hundreds of levels</b><span>Chapters of 25, difficulty in waves.</span></figcaption></figure><figure><img src="img/oc-daily.webp" alt="Daily puzzle" loading="lazy"><figcaption><b>Daily puzzle</b><span>The same board for every player, with monthly trophies.</span></figcaption></figure><figure><img src="img/oc-streak.webp" alt="Streaks" loading="lazy"><figcaption><b>Streaks</b><span>Solve one a day to keep it burning.</span></figcaption></figure><figure><img src="img/oc-hint.webp" alt="Hints" loading="lazy"><figcaption><b>Hints</b><span>Shows one block's move at a time.</span></figcaption></figure><figure><img src="img/oc-offline.webp" alt="Offline" loading="lazy"><figcaption><b>Offline</b><span>Daily puzzles included.</span></figcaption></figure></div>
+</section>
+</main>
+<footer><div class="wrap"><h2>Take it with you</h2><div class="btns"><a class="btn" href="portfolio.pdf">Download the PDF</a></div></div></footer>
+<script>
+// Videos load only when asked for; without JavaScript the poster is a plain link.
+document.querySelectorAll('.play').forEach(a => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || a.querySelector('iframe')) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = a.dataset.embed; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; f.title = a.getAttribute('aria-label');
+  a.replaceChildren(f);
+}));
+</script>
+</body>
+</html>
