@@ -51,6 +51,8 @@ h1, h2, h3, .btn, dd { font-family: Titan, "Arial Rounded MT Bold", sans-serif; 
 .video { width: 100%; }
 .play { display: block; position: relative; overflow: hidden; aspect-ratio: 9/16; }
 .play img, .play iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+/* Drive's player crops itself in a frame this narrow: render it larger, then scale down. */
+.video:not(.wide) .play iframe { width: 160%; height: 160%; transform: scale(.625); transform-origin: 0 0; }
 .play span { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; background: #fff; transition: transform .2s; }
 .play span::after { content: ""; position: absolute; left: 33px; top: 25px; border: 17px solid transparent; border-left: 27px solid #17131f; border-right: 0; }
 .play:hover span { transform: scale(1.08); }
@@ -157,7 +159,7 @@ footer h2 { font-size: 2.2rem; }
       <p>Slide a block and it paints every square it crosses, stopping at the edge or at anything in its way, fresh paint included. Find the order that lets every path fit.</p>
       <p>Every level has exactly one solution, and pure logic gets you there. No timers, no guessing.</p>
       <dl class="facts"><div><dt>levels</dt><dd>500+</dd></div><div><dt>downloads</dt><dd>1K+</dd></div><div><dt>languages</dt><dd>10</dd></div></dl>
-      <p class="status">Android. Live on Google Play, published as Taptic.</p>
+      <p class="status">Unity, C#. Live on Google Play for Android, published as Taptic.</p>
       <div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=com.taptic.onecoat">Get it on Google Play</a></div>
     </div>
     <div class="video wide"><a class="play" href="https://www.youtube.com/watch?v=vo_lmKZjaLM" data-embed="https://www.youtube-nocookie.com/embed/vo_lmKZjaLM?autoplay=1" aria-label="Play the One Coat trailer"><img src="img/oc-video.webp" alt="" loading="lazy"><span aria-hidden="true"></span></a></div>
